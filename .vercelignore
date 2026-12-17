@@ -1,0 +1,14 @@
+.venv/
+node_modules/
+dist/
+.truescan/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+backend/firebase-service-account.json
+*-firebase-adminsdk-*.json
+*.pem
+.vercel/
+tests/

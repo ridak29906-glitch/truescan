@@ -15,9 +15,11 @@ from threading import BoundedSemaphore, Condition, Lock
 from dotenv import load_dotenv
 from flask import Flask, Response, g, jsonify, request, stream_with_context
 
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+BACKEND_DIR = Path(__file__).resolve().parent
+ROOT = BACKEND_DIR.parent
+for p in (str(BACKEND_DIR), str(ROOT)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
 from engine import MODALITIES, identify, run_scan
 from forensics.fixtures import milestone1_fixture
@@ -35,6 +37,10 @@ MAX_FILE_BYTES = {
 }
 MAX_FILE_LABELS = {"image": "10 MB", "audio": "10 MB", "video": "150 MB"}
 demo = os.getenv("TRUESCAN_DEMO", "0") == "1"
+gac = os.getenv("GOOGLE_APPLICATION_CREDENTIALS")
+if gac and not Path(gac).exists():
+    os.environ.pop("GOOGLE_APPLICATION_CREDENTIALS", None)
+
 project = os.getenv("FIREBASE_PROJECT_ID")
 firebase = None
 if project:
@@ -42,11 +48,16 @@ if project:
     from firebase_admin import auth, firestore
 
     firebase = firebase_admin.initialize_app(options={"projectId": project})
-cloud = firestore.client(app=firebase) if firebase and os.getenv("TRUESCAN_STORE") == "firestore" else None
-if os.getenv("TRUESCAN_STORE") == "firestore" and cloud is None:
+cloud = None
+if firebase and os.getenv("TRUESCAN_STORE") == "firestore":
+    try:
+        cloud = firestore.client(app=firebase)
+    except Exception:
+        cloud = None
+if os.getenv("TRUESCAN_STORE") == "firestore" and cloud is None and not os.getenv("VERCEL"):
     raise RuntimeError("Configure FIREBASE_PROJECT_ID and Application Default Credentials for Firestore.")
-data_folder = ROOT / ".truescan"
-data_folder.mkdir(exist_ok=True)
+data_folder = Path("/tmp/.truescan") if os.getenv("VERCEL") else (ROOT / ".truescan")
+data_folder.mkdir(parents=True, exist_ok=True)
 db_path = data_folder / "reports.sqlite3"
 executor = ThreadPoolExecutor(max_workers=2)
 capacity = BoundedSemaphore(4)
@@ -240,6 +251,10 @@ def queue():
     }
     try:
         save(g.owner, report)
+        if os.getenv("VERCEL"):
+            process(g.owner, report, data, name, time.monotonic())
+            out = sanitize_report_for_user(report, include_owner=True)
+            return out, (500 if report.get("status") == "failed" else 200)
         executor.submit(process, g.owner, dict(report), data, name, time.monotonic())
     except Exception:
         capacity.release()

@@ -1282,6 +1282,11 @@ function Studio({route, user}) {
         ? {headers: {'Content-Type': 'application/json'}, body: JSON.stringify({text, mode: scanMode, selected_agent: selectedAgent})}
         : {body};
       const result = await api('/scans', {method: 'POST', ...options});
+      if (result?.status === 'completed' || result?.status === 'failed') {
+        setTheaterActive(false);
+        setHasCompletedPayload(false);
+        refreshHistory();
+      }
       setReport(result);
     } catch (error) {
       setTheaterActive(false);
