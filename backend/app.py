@@ -150,14 +150,31 @@ def authenticate_request():
         return
     g.claims = {}
     token = request.headers.get("Authorization", "")
-    if token.startswith("Bearer ") and firebase:
+    if token.startswith("Bearer ") and (firebase or project):
+        id_token_str = token[7:]
+        decoded = None
         try:
-            decoded = auth.verify_id_token(token[7:], app=firebase)
-            g.owner = decoded["uid"]
-            g.claims = decoded
-            return
-        except (ValueError, auth.InvalidIdTokenError):
+            if firebase and not os.getenv("VERCEL"):
+                decoded = auth.verify_id_token(id_token_str, app=firebase)
+        except Exception as exc:
+            if "DefaultCredentialsError" not in type(exc).__name__:
+                return {"error": "Your session has expired. Sign in again."}, 401
+        if decoded is None:
+            try:
+                from google.auth.transport import requests as google_requests
+                from google.oauth2 import id_token as google_id_token
+
+                decoded = google_id_token.verify_firebase_token(
+                    id_token_str, google_requests.Request(), audience=project
+                )
+            except Exception:
+                return {"error": "Your session has expired. Sign in again."}, 401
+        uid = decoded.get("uid") or decoded.get("user_id") or decoded.get("sub")
+        if not uid:
             return {"error": "Your session has expired. Sign in again."}, 401
+        g.owner = uid
+        g.claims = decoded
+        return
     local_key = request.headers.get("X-TrueScan-Demo", "")
     if (demo or not firebase) and request.remote_addr in ("127.0.0.1", "::1") and re.fullmatch(r"[a-f0-9-]{36}", local_key):
         g.owner = "demo-" + local_key
