@@ -498,8 +498,37 @@ body.ts-lit #lit {
     max-width: 48%;
   }
   #agents .agent-card-window {
-    width: 94vw !important;
-    aspect-ratio: 16 / 9 !important;
+    width: calc(100vw - 24px) !important;
+    aspect-ratio: 3 / 4 !important;
+    max-height: 70vh !important;
+    border-radius: 16px !important;
+  }
+  #what-you-scan .service-list,
+  #what-you-scan .service-list-right,
+  #what-you-scan .service-right-bottom,
+  #what-you-scan .service-right-bottom-main {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  #what-you-scan .service-list {
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+    gap: 16px !important;
+  }
+  #what-you-scan .service-right-bottom {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .approache-bg {
+    background: #060708 !important;
+  }
+  .approache-bg::after {
+    background: linear-gradient(180deg, rgba(6, 7, 8, 0.78) 0%, rgba(6, 7, 8, 0.08) 26%, rgba(6, 7, 8, 0.14) 64%, rgba(6, 7, 8, 0.92) 100%) !important;
+  }
+  .approache-bg .ts-approache-slide {
+    object-fit: contain !important;
+    object-position: center 40% !important;
+    padding: 58px 10px 150px !important;
   }
   .trusted-company-wrap,
   .our-story-wrap,
