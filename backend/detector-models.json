@@ -1,0 +1,38 @@
+[
+  {
+    "file": "text-v1-tokenizer.json",
+    "repo": "Tamarillo/ai-text-forensics-guard-tiny-en",
+    "revision": "8d8113c4f95f37bc90dbfffab564bba2fc1ed5d4",
+    "path": "tokenizer.json",
+    "license": "apache-2.0",
+    "size": 3583327,
+    "git_oid": "c061b5c673d41adf25340a3463142d49aea03a1c"
+  },
+  {
+    "file": "text-v1.onnx",
+    "repo": "Tamarillo/ai-text-forensics-guard-tiny-en",
+    "revision": "8d8113c4f95f37bc90dbfffab564bba2fc1ed5d4",
+    "path": "onnx/model_quantized.onnx",
+    "license": "apache-2.0",
+    "size": 70426604,
+    "sha256": "8d340b157e6d04f55b50571fbb80b0d83124bc3b9ec2c3a60427ce899d1c7485"
+  },
+  {
+    "file": "image.onnx",
+    "repo": "nakas/gpttrace-cf-vit-ft-v1",
+    "revision": "207a51024ecfba7c6c1e5839cb3fdf80dc4b8ac1",
+    "path": "onnx/model_int8.onnx",
+    "license": "cc-by-sa-4.0",
+    "size": 23860732,
+    "sha256": "9eeafb1e166965d02071f276effe2e054162908e9ff2896fd557a6768ca5e452"
+  },
+  {
+    "file": "audio.onnx",
+    "repo": "Limitless-8/spectra-aasist3-int8-audio-deepfake",
+    "revision": "b56aed04853cb4e5bf825025c54c93d4bc345c61",
+    "path": "spectra-aasist3-int8-dynamic.onnx",
+    "license": "apache-2.0",
+    "size": 364036647,
+    "sha256": "444f832d306a2be4f823119f84e698e8821db6a1aab248593d4b05b7a9a48108"
+  }
+]

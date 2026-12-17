@@ -1,0 +1,26 @@
+.studio-entry-mobile {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  .studio-entry-mobile {
+    align-items: center;
+    background: #172014;
+    border-radius: 999px;
+    color: #eff8dc;
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: .78rem;
+    font-weight: 650;
+    justify-content: center;
+    margin-inline-start: auto;
+    min-height: 36px;
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+
+  .studio-entry-mobile:focus-visible {
+    outline: 2px solid #172014;
+    outline-offset: 3px;
+  }
+}

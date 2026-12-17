@@ -1,0 +1,20 @@
+{
+  "name": "true-scan-ai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "firebase": "latest",
+    "jspdf": "^4.2.1",
+    "lucide-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "latest"
+  }
+}

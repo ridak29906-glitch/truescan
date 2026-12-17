@@ -1,0 +1,248 @@
+[
+  {
+    "id": 1,
+    "code": "TXT_TOKEN_CURVATURE",
+    "description": "Cross-model log-probability ratio (Binoculars / Fast-DetectGPT architecture on Modal GPU).",
+    "modality": "text"
+  },
+  {
+    "id": 2,
+    "code": "TXT_HUMANIZER_ARTIFACT",
+    "description": "Dedicated classifier + lexical-substitution anomaly detector flagging paraphrased/humanized AI (awkward synonym density, unnatural register jumps, broken collocations).",
+    "modality": "text"
+  },
+  {
+    "id": 3,
+    "code": "TXT_TTA_SHIFT",
+    "description": "Test-Time Adaptation distribution shift scorer comparing document-internal token entropy variance against human vs. adversarial-humanizer baselines.",
+    "modality": "text"
+  },
+  {
+    "id": 4,
+    "code": "TXT_SEMANTIC_SKELETON",
+    "description": "Sentence-embedding discourse-arc analyzer (sentence-transformers) detecting rigid LLM rhetorical loops (Claim → Hedged Nuance → Example → Summary) even after vocabulary rewriting.",
+    "modality": "text"
+  },
+  {
+    "id": 5,
+    "code": "TXT_SLIDING_STYLOMETRY",
+    "description": "Overlapping 120-word window analyzer detecting intra-document voice/style shifts; emits per-span scores so mixed documents trigger HYBRID rather than 50/50.",
+    "modality": "text"
+  },
+  {
+    "id": 6,
+    "code": "TXT_SYNTAX_ENTROPY",
+    "description": "spaCy dependency-tree depth, clause-branching entropy, and POS-bigram uniformity analysis.",
+    "modality": "text"
+  },
+  {
+    "id": 7,
+    "code": "TXT_LONGTAIL_IDIOM",
+    "description": "Zipf frequency tail & rare collocation distribution measuring genuine idiosyncratic phrasing vs. high-probability LLM smoothing.",
+    "modality": "text"
+  },
+  {
+    "id": 8,
+    "code": "TXT_UNICODE_TRAP",
+    "description": "Deterministic scanner for zero-width spaces, soft hyphens, bidirectional overrides, and Cyrillic/Greek homoglyph substitutions.",
+    "modality": "text"
+  },
+  {
+    "id": 9,
+    "code": "TXT_WATERMARK_STAT",
+    "description": "Green-list / red-list statistical token-partition bias detector for watermarked LLM outputs.",
+    "modality": "text"
+  },
+  {
+    "id": 10,
+    "code": "TXT_CLAIM_EXTRACTOR",
+    "description": "Extracts structured citations, DOIs, quotes, and distinct multi-sentence passages into osint_candidates so JUPITER can verify them via Web Search.",
+    "modality": "text"
+  },
+  {
+    "id": 11,
+    "code": "IMG_C2PA_PROVENANCE",
+    "description": "c2pa-python cryptographic manifest parser extracting signing authority, camera model, edit history, and AI-generator assertions (c2pa.trainedAlgorithmicMedia).",
+    "modality": "image"
+  },
+  {
+    "id": 12,
+    "code": "IMG_EXIF_DQT",
+    "description": "EXIF/XMP consistency audit + JPEG quantization table (DQT) fingerprinting against known camera vs. social-media vs. AI encoder signatures.",
+    "modality": "image"
+  },
+  {
+    "id": 13,
+    "code": "IMG_PHASH_REGISTRY",
+    "description": "imagehash (pHash + dHash) lookup against a Redis/Firestore registry of previously verified assets and known synthetic datasets.",
+    "modality": "image"
+  },
+  {
+    "id": 14,
+    "code": "IMG_PRNU_TRUFOR",
+    "description": "Sensor noise residual & tamper localization (TruFor / Noiseprint++ on Modal GPU) outputting an RGBA heatmap PNG overlay. Auto-set BLINDED if JPEG quality < 55 or min dimension < 256px.",
+    "modality": "image"
+  },
+  {
+    "id": 15,
+    "code": "IMG_DIFFUSION_RECON",
+    "description": "Autoencoder/VAE reconstruction error (DIRE/AEROBLADE style)—measures LPIPS/L1 reconstruction delta; synthetic images reconstruct with abnormally low error.",
+    "modality": "image"
+  },
+  {
+    "id": 16,
+    "code": "IMG_FFT_DCT_SPECTRUM",
+    "description": "2D FFT azimuthal power-spectrum & DCT high-frequency slope audit detecting upsampler checkerboard spikes.",
+    "modality": "image"
+  },
+  {
+    "id": 17,
+    "code": "IMG_ELA_GHOSTING",
+    "description": "Error Level Analysis at multiple re-compression qualities + double-JPEG ghosting map to isolate localized AI inpainting on authentic photos.",
+    "modality": "image"
+  },
+  {
+    "id": 18,
+    "code": "IMG_CFA_CHROMATIC",
+    "description": "Bayer Color Filter Array (CFA) demosaicing correlation + radial lateral chromatic aberration check along high-contrast edges. Auto-set BLINDED on heavy downscales/screenshots.",
+    "modality": "image"
+  },
+  {
+    "id": 19,
+    "code": "IMG_DUAL_VISION_BACKBONE",
+    "description": "Degradation-hardened DINOv2 + SigLIP2 forensic head (Modal GPU) fine-tuned for JPEG-compressed, cropped, and screenshotted media.",
+    "modality": "image"
+  },
+  {
+    "id": 20,
+    "code": "IMG_LIGHTING_PHYSICS",
+    "description": "Illumination gradient consistency, shadow direction alignment, and (when faces detected via MediaPipe) bilateral corneal-reflection similarity check.",
+    "modality": "image"
+  },
+  {
+    "id": 21,
+    "code": "VID_CONTAINER_GOP",
+    "description": "ffprobe inspection of MP4/MOV atom structure, encoder tags, VFR/CFR jitter, and GOP keyframe cadence.",
+    "modality": "video"
+  },
+  {
+    "id": 22,
+    "code": "VID_RPPG_PULSE",
+    "description": "Remote photoplethysmography (rPPG) green-channel chrominance waveform extraction across cheek/forehead ROIs over ≥5 s of steady face visibility; auto-BLINDED if no stable face ≥5 s.",
+    "modality": "video"
+  },
+  {
+    "id": 23,
+    "code": "VID_OPTICAL_FLOW",
+    "description": "Dense optical-flow (RAFT / Farneback) micro-temporal stability measuring texture boiling, background shimmer, and edge flicker per timestamp.",
+    "modality": "video"
+  },
+  {
+    "id": 24,
+    "code": "VID_FACE_BOUNDARY",
+    "description": "MediaPipe 468-point 3D facial landmark tracking + jawline/ear/hairline affine seam-warping detector during head rotation.",
+    "modality": "video"
+  },
+  {
+    "id": 25,
+    "code": "VID_OCULAR_BIOMECH",
+    "description": "Eye Aspect Ratio (EAR) blink velocity curves, blink cadence, and gaze saccade consistency across frames.",
+    "modality": "video"
+  },
+  {
+    "id": 26,
+    "code": "VID_OBJECT_PERMANENCE",
+    "description": "Keypoint/embedding tracking across occlusions to detect background geometry morphing after foreground objects pass over them.",
+    "modality": "video"
+  },
+  {
+    "id": 27,
+    "code": "VID_LIP_SYNC",
+    "description": "Audio phoneme-to-viseme millisecond alignment (SyncNet-class model on Modal GPU) flagging dubbed/cloned speech or talking-head generators.",
+    "modality": "video"
+  },
+  {
+    "id": 28,
+    "code": "VID_NOISE_CONTINUITY",
+    "description": "Cross-frame camera sensor noise-floor temporal correlation (real sensors hold stationary noise; synthetic video regenerates/drifts noise frame-to-frame).",
+    "modality": "video"
+  },
+  {
+    "id": 29,
+    "code": "VID_WORST_KEYFRAME_CASCADE",
+    "description": "Automatically selects the 8 highest-motion, side-profile, and hand-interaction frames and runs Image Walls W14–W20 on them, emitting a timestamped visual anomaly curve.",
+    "modality": "video"
+  },
+  {
+    "id": 30,
+    "code": "VID_CROSS_MODAL_FUSION",
+    "description": "Extracts audio track → runs Audio Engine (W31–W40) AND runs faster-whisper transcription → runs Text Engine (W01–W10) to flag hybrid fakes (e.g., authentic video + cloned voiceover + LLM script).",
+    "modality": "video"
+  },
+  {
+    "id": 31,
+    "code": "AUD_SSL_AASIST",
+    "description": "Self-supervised speech encoder (WavLM / XLS-R) + AASIST spectro-temporal graph attention classifier on Modal GPU.",
+    "modality": "audio"
+  },
+  {
+    "id": 32,
+    "code": "AUD_MOE_ACOUSTIC",
+    "description": "Environment-aware routing (clean studio vs. telephony vs. noisy background) selecting SNR-appropriate calibration thresholds so background noise doesn't cause false positives.",
+    "modality": "audio"
+  },
+  {
+    "id": 33,
+    "code": "AUD_VOCODER_HF_CUTOFF",
+    "description": "High-frequency spectral roll-off and metallic aliasing scan across 8–24 kHz; auto-BLINDED if file sample rate ≤ 16 kHz.",
+    "modality": "audio"
+  },
+  {
+    "id": 34,
+    "code": "AUD_PHASE_COHERENCE",
+    "description": "Instantaneous phase derivative and modified group-delay (MGD) continuity check detecting neural vocoder phase reconstruction artifacts.",
+    "modality": "audio"
+  },
+  {
+    "id": 35,
+    "code": "AUD_LFCC_CQCC",
+    "description": "Linear & Constant-Q Cepstral Coefficient sub-band classifier magnifying upper-frequency synthesis artifacts missed by Mel spectrograms.",
+    "modality": "audio"
+  },
+  {
+    "id": 36,
+    "code": "AUD_GLOTTAL_BIOMETRICS",
+    "description": "Praat/Parselmouth pitch jitter, shimmer, harmonics-to-noise ratio (HNR), and glottal pulse periodicity audit.",
+    "modality": "audio"
+  },
+  {
+    "id": 37,
+    "code": "AUD_ROOMTONE_SPLICE",
+    "description": "Sliding 250 ms ambient noise-floor & RT60 reverb tracker pinpointing exact timestamps where a cloned word/sentence was spliced into real audio.",
+    "modality": "audio"
+  },
+  {
+    "id": 38,
+    "code": "AUD_RESPIRATORY_MICRO",
+    "description": "Breath-intake acoustics vs. utterance duration and unvoiced plosive air-burst consistency check.",
+    "modality": "audio"
+  },
+  {
+    "id": 39,
+    "code": "AUD_CODEC_MISMATCH",
+    "description": "ffprobe + spectral bandwidth mismatch check catching clean synthetic speech wrapped inside fake low-bitrate telephony/WhatsApp containers.",
+    "modality": "audio"
+  },
+  {
+    "id": 40,
+    "code": "AUD_WATERMARK_SCAN",
+    "description": "Meta AudioSeal neural watermark detector (audioseal PyPI package) + known synthetic voice-bank acoustic signature check.",
+    "modality": "audio"
+  },
+  {
+    "id": 41,
+    "code": "SWARM_JUDGE",
+    "description": "Reviews eligible evidence and records alternative interpretations.",
+    "modality": "all"
+  }
+]
