@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: truescan-backend
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 180 backend.app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: MOCK_AGENTS
+        value: "false"
+      - key: TRUESCAN_DEEP_DAILY_CAP
+        value: "25"
+      - key: FIREBASE_PROJECT_ID
+        value: true-scan-1897f
+      - key: OPENAI_AGENT_TITAN_ID
+        value: agent_6b170daf55008191ba22be9bb787e6e3
+      - key: OPENAI_AGENT_MARS_ID
+        value: agent_6b170ea93d8c8191b5f55ccaebfc4cb6
+      - key: OPENAI_AGENT_JUPITER_ID
+        value: agent_6b170ef970d0819181a0c626438c7c3b
+      - key: OPENAI_AGENT_ORION_ID
+        value: agent_6b170f3240608191bbdb4b73b4072382
+      - key: OPENAI_AGENT_ALEXANDER_ID
+        value: agent_6b1878e105b481919163d5faa1eec89c
+      - key: OPENAI_API_KEY
+        sync: false
