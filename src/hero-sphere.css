@@ -608,11 +608,22 @@ body.ts-lit #lit {
 
 /* Approache: 4 scroll-synced background images + synchronized headlines */
 html, body {
-  overflow-x: hidden;
+  overflow-x: clip !important;
+}
+section.approache,
+section.approache .container {
+  overflow: visible !important;
+}
+.approache-wrap-main {
+  overflow: visible !important;
+  min-height: 360vh !important;
 }
 .approache-wrap {
-  overflow: hidden !important;
+  position: sticky !important;
+  top: 0 !important;
+  height: 100svh !important;
   min-height: 75svh !important;
+  overflow: hidden !important;
 }
 .approache-bg {
   position: absolute !important;
@@ -742,10 +753,15 @@ html, body {
 }
 
 @media (max-width: 767px) {
+  .approache-wrap-main {
+    min-height: 340svh !important;
+  }
   .approache-wrap {
-    height: auto !important;
+    position: sticky !important;
+    top: 0 !important;
+    height: 100svh !important;
     min-height: 68svh !important;
-    aspect-ratio: 3 / 4 !important;
+    aspect-ratio: auto !important;
   }
   .approache-bg::after {
     top: 52px !important;
