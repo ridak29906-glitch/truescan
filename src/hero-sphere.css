@@ -658,6 +658,25 @@ body.ts-lit #lit {
   background-position: center !important;
 }
 
+/* Co-founders side-by-side row */
+.ts-founders-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 24px 36px !important;
+}
+.ts-founder-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.ts-founder-card .founder-image-wrap {
+  flex-shrink: 0;
+}
+.ts-founder-card .founder-img img {
+  object-position: center 20%;
+}
+
 @media (max-width: 767px) {
   .approache-wrap {
     height: 78svh !important;
