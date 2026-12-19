@@ -664,14 +664,27 @@ body.ts-lit #lit {
   flex-wrap: wrap !important;
   align-items: center !important;
   gap: 24px 36px !important;
+  width: auto !important;
+  max-width: none !important;
+}
+@media (min-width: 768px) {
+  .ts-founders-row {
+    flex-wrap: nowrap !important;
+    flex: 1 1 auto !important;
+  }
 }
 .ts-founder-card {
   display: flex;
   align-items: center;
   gap: 18px;
+  flex: 0 0 auto;
 }
 .ts-founder-card .founder-image-wrap {
   flex-shrink: 0;
+}
+.ts-founder-card .founder-info {
+  width: auto !important;
+  max-width: 210px !important;
 }
 .ts-founder-card .founder-img img {
   object-position: center 20%;
