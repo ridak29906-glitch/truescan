@@ -666,11 +666,21 @@ section.approache .container {
   margin-right: auto !important;
   margin-bottom: 20px !important;
 }
-.approache-top .approache-text {
+.approache-top .approache-text,
+.approache-top .approache-text.is-first,
+.approache-top .approache-text.is-second {
   position: absolute !important;
+  top: auto !important;
   left: 0 !important;
   right: 0 !important;
   bottom: 0 !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
   opacity: 0 !important;
   transform: translateY(10px) !important;
   transition: opacity 0.45s cubic-bezier(.22,.61,.36,1), transform 0.45s cubic-bezier(.22,.61,.36,1) !important;
@@ -683,6 +693,11 @@ section.approache .container {
   pointer-events: auto !important;
 }
 .approache-bottom .text-style-h2 {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
   font-size: clamp(24px, 2.8vw, 40px) !important;
   line-height: 1.15 !important;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85) !important;
