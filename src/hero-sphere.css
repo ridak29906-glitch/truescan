@@ -658,36 +658,44 @@ body.ts-lit #lit {
   background-position: center !important;
 }
 
-/* Co-founders side-by-side row */
+/* Co-founders stacked cleanly without overflowing */
 .ts-founders-row {
   display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  gap: 24px 36px !important;
-  width: auto !important;
-  max-width: none !important;
-}
-@media (min-width: 768px) {
-  .ts-founders-row {
-    flex-wrap: nowrap !important;
-    flex: 1 1 auto !important;
-  }
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 22px !important;
+  width: 100% !important;
+  max-width: 100% !important;
 }
 .ts-founder-card {
   display: flex;
   align-items: center;
-  gap: 18px;
-  flex: 0 0 auto;
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
 }
 .ts-founder-card .founder-image-wrap {
   flex-shrink: 0;
 }
 .ts-founder-card .founder-info {
+  flex: 1 1 0;
+  min-width: 0;
   width: auto !important;
-  max-width: 210px !important;
+  max-width: 100% !important;
+  overflow-wrap: break-word;
 }
 .ts-founder-card .founder-img img {
   object-position: center 20%;
+}
+@media (max-width: 767px) {
+  .ts-founder-card .founder-image-wrap {
+    width: 120px !important;
+  }
+  .ts-founder-card .founder-img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 164 / 189;
+  }
 }
 
 @media (max-width: 767px) {
