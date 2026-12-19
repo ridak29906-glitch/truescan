@@ -124,8 +124,9 @@ function initHeroSphere() {
     });
   });
 
-  // Sync .approache 4 background images + 4 headlines with scroll progress (rAF-throttled)
+  // Sync .approache 4 background images + 4 headlines + step glow index with scroll progress
   const approacheSec = document.querySelector('section.approache');
+  const approacheWrap = document.querySelector('.approache-wrap');
   const approacheSlides = document.querySelectorAll('.approache-bg .ts-approache-slide');
   const approacheTexts = document.querySelectorAll('.approache-top .approache-text');
   if (approacheSec && approacheSlides.length === 4) {
@@ -139,6 +140,7 @@ function initHeroSphere() {
       const activeIdx = Math.min(3, Math.floor(p * 4));
       if (activeIdx !== lastIdx) {
         lastIdx = activeIdx;
+        if (approacheWrap) approacheWrap.setAttribute('data-step-idx', String(activeIdx));
         approacheSlides.forEach((img, i) => {
           img.classList.toggle('is-active', i === activeIdx);
         });

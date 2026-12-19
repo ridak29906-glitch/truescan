@@ -785,43 +785,82 @@ section.approache .container {
 }
 @media (max-width: 767px) {
   .approache-wrap-main {
-    min-height: 340svh !important;
+    min-height: 320svh !important;
   }
   .approache-wrap {
     position: sticky !important;
     top: 0 !important;
     height: 100svh !important;
-    min-height: 68svh !important;
+    min-height: 100svh !important;
     aspect-ratio: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 16px !important;
+    padding: 20px 12px 24px !important;
+    background: radial-gradient(circle at 50% 42%, rgba(30, 96, 255, 0.28) 0%, rgba(6, 7, 8, 0.96) 70%) !important;
+    transition: background 0.55s ease !important;
   }
-  .approache-bg::after {
-    top: 52px !important;
-    left: 4px !important;
-    right: 4px !important;
-    bottom: 16px !important;
-    border-radius: 16px !important;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.48) 34%, rgba(0, 0, 0, 0) 64%) !important;
+  .approache-wrap[data-step-idx="1"] {
+    background: radial-gradient(circle at 50% 42%, rgba(18, 168, 178, 0.28) 0%, rgba(6, 7, 8, 0.96) 70%) !important;
   }
-  .approache-bg .ts-approache-slide {
-    top: 52px !important;
-    left: 4px !important;
-    right: 4px !important;
-    bottom: 16px !important;
-    width: calc(100% - 8px) !important;
-    height: calc(100% - 68px) !important;
-    object-fit: cover !important;
-    object-position: center 42% !important;
+  .approache-wrap[data-step-idx="2"] {
+    background: radial-gradient(circle at 50% 42%, rgba(130, 58, 255, 0.28) 0%, rgba(6, 7, 8, 0.96) 70%) !important;
+  }
+  .approache-wrap[data-step-idx="3"] {
+    background: radial-gradient(circle at 50% 42%, rgba(22, 184, 118, 0.28) 0%, rgba(6, 7, 8, 0.96) 70%) !important;
+  }
+  .approache-wrap > .section-top {
+    position: relative !important;
+    order: 1 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    z-index: 4 !important;
+  }
+  .approache-bg {
+    position: relative !important;
+    inset: auto !important;
+    order: 2 !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
     border-radius: 16px !important;
     border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65) !important;
+    overflow: hidden !important;
+    background: #060708 !important;
+  }
+  .approache-bg::after {
+    display: none !important;
+  }
+  .approache-bg .ts-approache-slide {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
   }
   .approache-bottom {
-    padding-left: 20px !important;
-    padding-right: 20px !important;
-    padding-bottom: 28px !important;
+    position: relative !important;
+    inset: auto !important;
+    order: 3 !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 4px 10px 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    z-index: 4 !important;
   }
   .approache-top {
-    margin-bottom: 14px !important;
+    margin: 0 auto !important;
+    width: 100% !important;
   }
   .approache-top .approache-text,
   .approache-top .approache-text.is-first,
@@ -830,14 +869,15 @@ section.approache .container {
     text-align: center !important;
   }
   .approache-bottom .text-style-h2 {
-    font-size: clamp(18px, 4.8vw, 24px) !important;
-    line-height: 1.18 !important;
+    font-size: clamp(19px, 5vw, 24px) !important;
+    line-height: 1.2 !important;
     max-width: 100% !important;
     word-break: break-word !important;
+    text-shadow: none !important;
   }
   .approache-bottom-inner {
     width: 100% !important;
-    padding-left: 4px !important;
-    padding-right: 4px !important;
+    padding: 0 !important;
+    justify-content: flex-start !important;
   }
 }
