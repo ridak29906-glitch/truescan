@@ -124,9 +124,10 @@ function initHeroSphere() {
     });
   });
 
-  // Sync .approache 4 background images with scroll progress (rAF-throttled, zero layout thrashing)
+  // Sync .approache 4 background images + 4 headlines with scroll progress (rAF-throttled)
   const approacheSec = document.querySelector('section.approache');
   const approacheSlides = document.querySelectorAll('.approache-bg .ts-approache-slide');
+  const approacheTexts = document.querySelectorAll('.approache-top .approache-text');
   if (approacheSec && approacheSlides.length === 4) {
     let lastIdx = -1;
     let rafPending = false;
@@ -140,6 +141,9 @@ function initHeroSphere() {
         lastIdx = activeIdx;
         approacheSlides.forEach((img, i) => {
           img.classList.toggle('is-active', i === activeIdx);
+        });
+        approacheTexts.forEach((txt, i) => {
+          txt.classList.toggle('is-active', i === activeIdx);
         });
       }
     }

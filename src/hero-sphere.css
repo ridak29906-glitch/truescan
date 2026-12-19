@@ -606,18 +606,26 @@ body.ts-lit #lit {
   background: #060708;
 }
 
-/* Approache: 4 scroll-synced background images */
+/* Approache: 4 scroll-synced background images + synchronized headlines */
+html, body {
+  overflow-x: hidden;
+}
+.approache-wrap {
+  overflow: hidden !important;
+  min-height: 75svh !important;
+}
 .approache-bg {
   position: absolute !important;
   inset: 0 !important;
   overflow: hidden !important;
+  background: #060708 !important;
 }
 .approache-bg::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: linear-gradient(180deg, rgba(6, 7, 8, 0.55) 0%, rgba(6, 7, 8, 0.48) 50%, rgba(6, 7, 8, 0.68) 100%);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.45) 38%, rgba(0, 0, 0, 0) 68%) !important;
   pointer-events: none;
 }
 .approache-bg .ts-approache-slide {
@@ -626,12 +634,47 @@ body.ts-lit #lit {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
+  object-position: center 42% !important;
   opacity: 0;
   transition: opacity 0.55s cubic-bezier(.22,.61,.36,1);
   z-index: 1;
 }
 .approache-bg .ts-approache-slide.is-active {
   opacity: 1;
+}
+.approache-bottom {
+  position: relative !important;
+  z-index: 4 !important;
+  justify-content: flex-end !important;
+}
+.approache-top {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 48rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  margin-bottom: 20px !important;
+}
+.approache-top .approache-text {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  opacity: 0 !important;
+  transform: translateY(10px) !important;
+  transition: opacity 0.45s cubic-bezier(.22,.61,.36,1), transform 0.45s cubic-bezier(.22,.61,.36,1) !important;
+  pointer-events: none !important;
+}
+.approache-top .approache-text.is-active {
+  position: relative !important;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  pointer-events: auto !important;
+}
+.approache-bottom .text-style-h2 {
+  font-size: clamp(24px, 2.8vw, 40px) !important;
+  line-height: 1.15 !important;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85) !important;
 }
 
 /* Service accordion 2nd-click collapse */
@@ -700,49 +743,42 @@ body.ts-lit #lit {
 
 @media (max-width: 767px) {
   .approache-wrap {
-    height: 78svh !important;
-    min-height: 520px !important;
-  }
-  .approache-bg {
-    background: #060708 !important;
+    height: auto !important;
+    min-height: 68svh !important;
+    aspect-ratio: 3 / 4 !important;
   }
   .approache-bg::after {
-    display: block !important;
-    top: 56px !important;
+    top: 52px !important;
     left: 10px !important;
     right: 10px !important;
-    bottom: 52px !important;
+    bottom: 48px !important;
     border-radius: 16px !important;
-    background: linear-gradient(180deg, rgba(6, 7, 8, 0.12) 0%, rgba(6, 7, 8, 0.10) 48%, rgba(6, 7, 8, 0.88) 100%) !important;
   }
   .approache-bg .ts-approache-slide {
-    top: 56px !important;
+    top: 52px !important;
     left: 10px !important;
     right: 10px !important;
-    bottom: 52px !important;
+    bottom: 48px !important;
     width: calc(100% - 20px) !important;
-    height: calc(100% - 108px) !important;
-    aspect-ratio: auto !important;
+    height: calc(100% - 100px) !important;
     object-fit: cover !important;
-    object-position: 56% center !important;
-    padding: 0 !important;
+    object-position: center 42% !important;
     border-radius: 16px !important;
     border: 1px solid rgba(255, 255, 255, 0.14) !important;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
   }
   .approache-bottom {
-    padding-left: 22px !important;
-    padding-right: 22px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
     padding-bottom: 14px !important;
   }
   .approache-top {
-    margin-bottom: 24px !important;
+    margin-bottom: 18px !important;
   }
   .approache-bottom .text-style-h2 {
-    font-size: clamp(19px, 5.2vw, 24px) !important;
+    font-size: clamp(18px, 4.8vw, 24px) !important;
     line-height: 1.18 !important;
     max-width: 100% !important;
     word-break: break-word !important;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9) !important;
   }
 }
